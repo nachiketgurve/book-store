@@ -1,113 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
 <meta charset="UTF-8">
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Cart</title>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
 
-<header>
+<nav class="navbar">
 
-<h1>🛒 Shopping Cart</h1>
+<div class="logo">
 
-<a href="products.html">
-<button>← Continue Shopping</button>
-</a>
-
-</header>
-
-<div id="cart-container" class="books"></div>
-
-<h2 id="total" style="text-align:center;margin:30px;"></h2>
-
-<div style="text-align:center;">
-
-<a href="checkout.html">
-
-<button>Proceed To Checkout</button>
-
-</a>
-<script>
-
-let total=0;
-
-fetch("/cart")
-
-.then(res=>res.json())
-
-.then(data=>{
-
-const container=document.getElementById("cart-container");
-
-data.forEach(book=>{
-
-total+=book.price*book.quantity;
-
-container.innerHTML+=`
-
-<div class="card">
-
-<img src="/${book.image}">
-
-<h2>${book.book_name}</h2>
-
-<p class="price">₹${book.price}</p>
-
-<p>Quantity : ${book.quantity}</p>
-
-<button onclick="removeItem(${book.id})">
-
-Remove
-
-</button>
+📚 BookVerse
 
 </div>
 
-`;
+</nav>
 
-});
+<section class="featured">
 
-document.getElementById("total").innerHTML=
+<h2>Shopping Cart</h2>
 
-"Total : ₹"+total;
+<div id="cartContainer"></div>
 
-});
+<h2 id="total"></h2>
 
-function removeItem(id){
+<a href="checkout.html" class="btn-primary">
 
-fetch("/cart/"+id,{
+Checkout
 
-method:"DELETE"
+</a>
 
-})
+</section>
 
-.then(()=>{
+<script src="js/cart.js"></script>
 
-location.reload();
-
-});
-
-}
-
-</script>
-
-</div>
-<footer>
-
-<p>
-
-© 2026 Book Store
-
-</p>
-
-</footer>
 </body>
 
 </html>
